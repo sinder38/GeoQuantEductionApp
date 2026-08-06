@@ -1,4 +1,4 @@
-package com.example.geoquanteducationapp.ui.theme
+package com.example.geolearn.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

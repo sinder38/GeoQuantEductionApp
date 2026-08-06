@@ -1,4 +1,4 @@
-package com.example.geoquanteducationapp
+package com.example.geolearn
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -17,18 +17,19 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
-import com.example.geoquanteducationapp.ui.theme.GeoQuantEducationAppTheme
+import com.example.geolearn.ui.theme.GeoLearnTheme
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            GeoQuantEducationAppTheme {
-                GeoQuantEducationAppApp()
+            GeoLearnTheme {
+                GeoLearnApp()
             }
         }
     }
@@ -36,7 +37,7 @@ class MainActivity : ComponentActivity() {
 
 @PreviewScreenSizes
 @Composable
-fun GeoQuantEducationAppApp() {
+fun GeoLearnApp() {
     var currentDestination by rememberSaveable { mutableStateOf(AppDestinations.HOME) }
 
     NavigationSuiteScaffold(
@@ -85,7 +86,7 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
 @Preview(showBackground = true)
 @Composable
 fun GreetingPreview() {
-    GeoQuantEducationAppTheme {
+    GeoLearnTheme {
         Greeting("Android")
     }
 }

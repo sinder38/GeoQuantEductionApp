@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "GeoQuantEducationApp"
+rootProject.name = "GeoLearn"
 include(":app")

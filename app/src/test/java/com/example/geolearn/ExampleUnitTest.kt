@@ -1,4 +1,4 @@
-package com.example.geoquanteducationapp
+package com.example.geolearn
 
 import org.junit.Test
 
