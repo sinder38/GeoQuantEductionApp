@@ -25,6 +25,10 @@ val restCountriesApiKey: Provider<String> = providers
     )
     .orElse("")
 
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
+}
+
 android {
     namespace = "com.example.geolearn"
     compileSdk {
