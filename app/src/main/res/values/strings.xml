@@ -1,3 +1,62 @@
 <resources>
     <string name="app_name">GeoLearn</string>
+
+    <!-- Navigation -->
+    <string name="destination_game">Play</string>
+    <string name="destination_statistics">Stats</string>
+    <string name="destination_account">Profile</string>
+    <string name="destination_settings">Settings</string>
+
+    <!-- Shared state views -->
+    <string name="action_retry">Retry</string>
+    <string name="loading">Loading…</string>
+    <string name="error_network">No connection. Check your network and try again.</string>
+    <string name="error_http">The server returned an error (%1$d). Please try again.</string>
+    <string name="error_serialization">The data could not be read. Please try again later.</string>
+    <string name="error_no_data">Nothing has been downloaded yet.</string>
+    <string name="error_unknown">Something went wrong. Please try again.</string>
+    <string name="error_missing_api_key_title">API key required</string>
+    <string name="error_missing_api_key_body">GeoLearn needs a free REST Countries key. Add
+        <![CDATA[<tt>restcountries.apiKey</tt>]]> to local.properties and rebuild.</string>
+
+    <!-- Game -->
+    <string name="game_title">Mystery country</string>
+    <string name="game_preparing_atlas">Downloading the atlas…</string>
+    <string name="game_atlas_ready">%1$d countries ready to explore</string>
+    <string name="game_daily_heading">Today\'s mystery country</string>
+    <string name="game_daily_subtitle">Live weather and world data narrow it down. Fewer clues
+        means a higher score.</string>
+    <string name="game_action_play_daily">Play today\'s challenge</string>
+    <string name="game_action_practice">Practice round</string>
+
+    <!-- Statistics -->
+    <string name="statistics_title">Statistics</string>
+    <string name="statistics_rounds_played">Rounds played</string>
+    <string name="statistics_accuracy">Accuracy</string>
+    <string name="statistics_countries_mastered">Countries mastered</string>
+    <string name="statistics_best_score">Best score</string>
+    <string name="statistics_by_region">Accuracy by region</string>
+    <string name="statistics_empty">Play a round and your progress will show up here.</string>
+    <string name="statistics_region_rounds">%1$d rounds</string>
+
+    <!-- Account -->
+    <string name="account_title">Profile</string>
+    <string name="account_explorer">Explorer</string>
+    <string name="account_explored_summary">%1$d of %2$d countries explored</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_data">Data</string>
+    <string name="settings_sync_now">Refresh country data</string>
+    <string name="settings_sync_never">Never synced</string>
+    <string name="settings_sync_last">Last synced %1$s</string>
+    <string name="settings_syncing">Refreshing…</string>
+    <string name="settings_sync_done">Updated %1$d countries</string>
+    <string name="settings_section_about">About</string>
+    <string name="settings_version">Version %1$s</string>
+    <string name="settings_data_sources">Country data from REST Countries. Weather from
+        Open-Meteo.</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_flag_of">Flag of %1$s</string>
 </resources>
