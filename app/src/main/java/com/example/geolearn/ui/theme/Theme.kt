@@ -12,6 +12,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import com.example.geolearn.domain.model.ThemeMode
 
 private val LightColors = lightColorScheme(
     primary = OceanBlue40,
@@ -76,10 +77,12 @@ val LocalGeoLearnColors = staticCompositionLocalOf {
 
 @Composable
 fun GeoLearnTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
+    themeMode: ThemeMode = ThemeMode.SYSTEM,
     dynamicColor: Boolean = true,
     content: @Composable () -> Unit,
 ) {
+    val darkTheme = themeMode.resolveDark(isSystemInDarkTheme())
+
     val colorScheme = when {
         dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
             val context = LocalContext.current
