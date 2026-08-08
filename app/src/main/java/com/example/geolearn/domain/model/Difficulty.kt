@@ -1,6 +1,6 @@
 package com.example.geolearn.domain.model
 
-/** How wide the pool of possible mystery countries is */
+/** Contry pool size */
 enum class Difficulty(val unMembersOnly: Boolean) {
     /** UN member states only */
     STANDARD(unMembersOnly = true),
