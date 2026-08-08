@@ -4,6 +4,7 @@ import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
+import com.example.geolearn.domain.model.GameMode
 
 /** One recorded answer */
 @Entity(
@@ -30,11 +31,3 @@ data class GuessEntity(
     /** Epoch milliseconds */
     @ColumnInfo(name = "played_at") val playedAt: Long,
 )
-
-enum class GameMode {
-    /** The once-a-day shared challenge */
-    DAILY,
-
-    /** Unlimited free play */
-    PRACTICE,
-}

@@ -3,7 +3,7 @@ package com.example.geolearn.data.local
 import androidx.room.TypeConverter
 import com.example.geolearn.data.local.entity.CapitalPayload
 import com.example.geolearn.data.local.entity.CurrencyPayload
-import com.example.geolearn.data.local.entity.GameMode
+import com.example.geolearn.domain.model.GameMode
 import kotlinx.serialization.json.Json
 
 /**

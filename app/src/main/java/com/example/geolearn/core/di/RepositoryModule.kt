@@ -3,9 +3,11 @@ package com.example.geolearn.core.di
 import com.example.geolearn.core.time.SystemTimeProvider
 import com.example.geolearn.core.time.TimeProvider
 import com.example.geolearn.data.repository.CountryRepositoryImpl
+import com.example.geolearn.data.repository.GameRepositoryImpl
 import com.example.geolearn.data.repository.StatsRepositoryImpl
 import com.example.geolearn.data.repository.WeatherRepositoryImpl
 import com.example.geolearn.domain.repository.CountryRepository
+import com.example.geolearn.domain.repository.GameRepository
 import com.example.geolearn.domain.repository.StatsRepository
 import com.example.geolearn.domain.repository.WeatherRepository
 import dagger.Binds
@@ -29,6 +31,10 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindStatsRepository(impl: StatsRepositoryImpl): StatsRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindGameRepository(impl: GameRepositoryImpl): GameRepository
 
     @Binds
     @Singleton

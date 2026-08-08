@@ -27,6 +27,10 @@ interface DailyChallengeDao {
     @Query("SELECT * FROM daily_challenges ORDER BY epoch_day DESC LIMIT :limit")
     fun observeRecent(limit: Int = 30): Flow<List<DailyChallengeEntity>>
 
+    /** Targets of the most recent days. fresh pick stops repeating itself */
+    @Query("SELECT target_alpha2 FROM daily_challenges ORDER BY epoch_day DESC LIMIT :limit")
+    suspend fun recentTargets(limit: Int): List<String>
+
     @Query("SELECT COUNT(*) FROM daily_challenges WHERE solved = 1")
     fun observeSolvedCount(): Flow<Int>
 
