@@ -9,7 +9,6 @@ import com.example.geolearn.data.local.dao.DailyChallengeDao
 import com.example.geolearn.data.local.dao.GuessDao
 import com.example.geolearn.data.local.entity.DailyChallengeEntity
 import com.example.geolearn.data.local.entity.GuessEntity
-import com.example.geolearn.data.local.preferences.UserPreferencesDataSource
 import com.example.geolearn.domain.game.DailyCountryPicker
 import com.example.geolearn.domain.game.Round
 import com.example.geolearn.domain.game.RoundOutcome
@@ -18,6 +17,7 @@ import com.example.geolearn.domain.model.Country
 import com.example.geolearn.domain.model.GameMode
 import com.example.geolearn.domain.repository.CountryRepository
 import com.example.geolearn.domain.repository.GameRepository
+import com.example.geolearn.domain.repository.PreferencesRepository
 import com.example.geolearn.domain.repository.WeatherRepository
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
@@ -31,7 +31,7 @@ class GameRepositoryImpl @Inject constructor(
     private val weatherRepository: WeatherRepository,
     private val dailyChallengeDao: DailyChallengeDao,
     private val guessDao: GuessDao,
-    private val preferences: UserPreferencesDataSource,
+    private val preferences: PreferencesRepository,
     @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
     private val timeProvider: TimeProvider,
 ) : GameRepository {

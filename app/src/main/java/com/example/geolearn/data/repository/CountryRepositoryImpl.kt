@@ -6,13 +6,13 @@ import com.example.geolearn.core.result.AppResult
 import com.example.geolearn.core.time.TimeProvider
 import com.example.geolearn.data.local.dao.CountryDao
 import com.example.geolearn.data.local.entity.CountryEntity
-import com.example.geolearn.data.local.preferences.UserPreferencesDataSource
 import com.example.geolearn.data.mapper.toDomain
 import com.example.geolearn.data.mapper.toEntityOrNull
 import com.example.geolearn.data.remote.apiCall
 import com.example.geolearn.data.remote.countries.CountriesApi
 import com.example.geolearn.domain.model.Country
 import com.example.geolearn.domain.repository.CountryRepository
+import com.example.geolearn.domain.repository.PreferencesRepository
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -27,7 +27,7 @@ import kotlin.time.Duration.Companion.days
 class CountryRepositoryImpl @Inject constructor(
     private val api: CountriesApi,
     private val countryDao: CountryDao,
-    private val preferences: UserPreferencesDataSource,
+    private val preferences: PreferencesRepository,
     @param:Named(REST_COUNTRIES_API_KEY) private val apiKey: String,
     @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
     private val timeProvider: TimeProvider,
