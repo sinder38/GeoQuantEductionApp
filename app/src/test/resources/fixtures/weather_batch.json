@@ -1,0 +1,67 @@
+[
+  {
+    "latitude": 34.551846,
+    "longitude": 69.23077,
+    "generationtime_ms": 0.061511993408203125,
+    "utc_offset_seconds": 16200,
+    "timezone": "Asia/Kabul",
+    "timezone_abbreviation": "GMT+4:30",
+    "elevation": 1802.0,
+    "current_units": {
+      "time": "iso8601",
+      "interval": "seconds",
+      "temperature_2m": "\u00b0C",
+      "weather_code": "wmo code"
+    },
+    "current": {
+      "time": "2026-08-06T18:00",
+      "interval": 900,
+      "temperature_2m": 29.4,
+      "weather_code": 0
+    }
+  },
+  {
+    "latitude": 48.86,
+    "longitude": 2.3599997,
+    "generationtime_ms": 0.030040740966796875,
+    "utc_offset_seconds": 7200,
+    "timezone": "Europe/Paris",
+    "timezone_abbreviation": "GMT+2",
+    "elevation": 50.0,
+    "location_id": 1,
+    "current_units": {
+      "time": "iso8601",
+      "interval": "seconds",
+      "temperature_2m": "\u00b0C",
+      "weather_code": "wmo code"
+    },
+    "current": {
+      "time": "2026-08-06T15:30",
+      "interval": 900,
+      "temperature_2m": 25.1,
+      "weather_code": 0
+    }
+  },
+  {
+    "latitude": -33.848858,
+    "longitude": 151.19551,
+    "generationtime_ms": 0.049591064453125,
+    "utc_offset_seconds": 36000,
+    "timezone": "Australia/Sydney",
+    "timezone_abbreviation": "GMT+10",
+    "elevation": 0.0,
+    "location_id": 2,
+    "current_units": {
+      "time": "iso8601",
+      "interval": "seconds",
+      "temperature_2m": "\u00b0C",
+      "weather_code": "wmo code"
+    },
+    "current": {
+      "time": "2026-08-06T23:30",
+      "interval": 900,
+      "temperature_2m": 9.3,
+      "weather_code": 0
+    }
+  }
+]

@@ -1,0 +1,355 @@
+{
+  "data": {
+    "objects": [
+      {
+        "names": {
+          "alternates": [
+            "RSA",
+            "Suid-Afrika"
+          ],
+          "common": "South Africa",
+          "official": "Republic of South Africa"
+        },
+        "codes": {
+          "alpha_2": "ZA",
+          "alpha_3": "ZAF"
+        },
+        "capitals": [
+          {
+            "attributes": {
+              "administrative": false,
+              "constitutional": false,
+              "executive": true,
+              "judicial": false,
+              "legislative": false,
+              "primary": false
+            },
+            "coordinates": {
+              "lat": -25.74,
+              "lng": 28.19
+            },
+            "name": "Pretoria"
+          },
+          {
+            "attributes": {
+              "administrative": false,
+              "constitutional": false,
+              "executive": false,
+              "judicial": false,
+              "legislative": true,
+              "primary": false
+            },
+            "coordinates": {
+              "lat": -33.92,
+              "lng": 18.42
+            },
+            "name": "Cape Town"
+          },
+          {
+            "attributes": {
+              "administrative": false,
+              "constitutional": false,
+              "executive": false,
+              "judicial": true,
+              "legislative": false,
+              "primary": false
+            },
+            "coordinates": {
+              "lat": -29.12,
+              "lng": 26.21
+            },
+            "name": "Bloemfontein"
+          }
+        ],
+        "flag": {
+          "emoji": "🇿🇦",
+          "url_png": "https://flags.restcountries.com/v5/w640/za.png"
+        },
+        "region": "Africa",
+        "subregion": "Southern Africa",
+        "area": {
+          "kilometers": 1221037
+        },
+        "borders": [
+          "BWA",
+          "LSO",
+          "MOZ",
+          "NAM",
+          "SWZ",
+          "ZWE"
+        ],
+        "classification": {
+          "dependency": false,
+          "dependency_type": "",
+          "disputed": false,
+          "iso_status": "official",
+          "sovereign": true,
+          "un_member": true,
+          "un_observer": false
+        },
+        "continents": [
+          "Africa"
+        ],
+        "coordinates": {
+          "lat": -29,
+          "lng": 24
+        },
+        "currencies": [
+          {
+            "code": "ZAR",
+            "name": "South African rand",
+            "symbol": "R"
+          }
+        ],
+        "landlocked": false,
+        "languages": [
+          {
+            "bcp47": "af",
+            "iso639_1": "af",
+            "iso639_2b": "afr",
+            "iso639_2t": "afr",
+            "iso639_3": "afr",
+            "name": "Afrikaans",
+            "native_name": "Afrikaans"
+          },
+          {
+            "bcp47": "en",
+            "iso639_1": "en",
+            "iso639_2b": "eng",
+            "iso639_2t": "eng",
+            "iso639_3": "eng",
+            "name": "English",
+            "native_name": "English"
+          },
+          {
+            "bcp47": "nr",
+            "iso639_1": "nr",
+            "iso639_2b": "nbl",
+            "iso639_2t": "nbl",
+            "iso639_3": "nbl",
+            "name": "Southern Ndebele",
+            "native_name": "isiNdebele"
+          },
+          {
+            "bcp47": "nso",
+            "iso639_1": "",
+            "iso639_2b": "nso",
+            "iso639_2t": "nso",
+            "iso639_3": "nso",
+            "name": "Northern Sotho",
+            "native_name": "Sesotho sa Leboa"
+          },
+          {
+            "bcp47": "st",
+            "iso639_1": "st",
+            "iso639_2b": "sot",
+            "iso639_2t": "sot",
+            "iso639_3": "sot",
+            "name": "Sotho",
+            "native_name": "Sesotho"
+          },
+          {
+            "bcp47": "ss",
+            "iso639_1": "ss",
+            "iso639_2b": "ssw",
+            "iso639_2t": "ssw",
+            "iso639_3": "ssw",
+            "name": "Swazi",
+            "native_name": "SiSwati"
+          },
+          {
+            "bcp47": "tn",
+            "iso639_1": "tn",
+            "iso639_2b": "tsn",
+            "iso639_2t": "tsn",
+            "iso639_3": "tsn",
+            "name": "Tswana",
+            "native_name": "Setswana"
+          },
+          {
+            "bcp47": "ts",
+            "iso639_1": "ts",
+            "iso639_2b": "tso",
+            "iso639_2t": "tso",
+            "iso639_3": "tso",
+            "name": "Tsonga",
+            "native_name": "Xitsonga"
+          },
+          {
+            "bcp47": "ve",
+            "iso639_1": "ve",
+            "iso639_2b": "ven",
+            "iso639_2t": "ven",
+            "iso639_3": "ven",
+            "name": "Venda",
+            "native_name": "Tshivenḓa"
+          },
+          {
+            "bcp47": "xh",
+            "iso639_1": "xh",
+            "iso639_2b": "xho",
+            "iso639_2t": "xho",
+            "iso639_3": "xho",
+            "name": "Xhosa",
+            "native_name": "isiXhosa"
+          },
+          {
+            "bcp47": "zu",
+            "iso639_1": "zu",
+            "iso639_2b": "zul",
+            "iso639_2t": "zul",
+            "iso639_3": "zul",
+            "name": "Zulu",
+            "native_name": "isiZulu"
+          }
+        ],
+        "population": 63015904,
+        "timezones": [
+          "UTC+02:00"
+        ],
+        "_meta": {
+          "lastUpdatedTimestamp": 1783081055
+        }
+      },
+      {
+        "names": {
+          "alternates": [
+            "Bolivia, Plurinational State of"
+          ],
+          "common": "Bolivia",
+          "official": "Plurinational State of Bolivia"
+        },
+        "codes": {
+          "alpha_2": "BO",
+          "alpha_3": "BOL"
+        },
+        "capitals": [
+          {
+            "attributes": {
+              "administrative": false,
+              "constitutional": true,
+              "executive": false,
+              "judicial": false,
+              "legislative": false,
+              "primary": false
+            },
+            "coordinates": {
+              "lat": -19.04,
+              "lng": -65.26
+            },
+            "name": "Sucre"
+          },
+          {
+            "attributes": {
+              "administrative": true,
+              "constitutional": false,
+              "executive": false,
+              "judicial": false,
+              "legislative": false,
+              "primary": false
+            },
+            "coordinates": {
+              "lat": -16.5,
+              "lng": -68.15
+            },
+            "name": "La Paz"
+          }
+        ],
+        "flag": {
+          "emoji": "🇧🇴",
+          "url_png": "https://flags.restcountries.com/v5/w640/bo.png"
+        },
+        "region": "Americas",
+        "subregion": "South America",
+        "area": {
+          "kilometers": 1098581
+        },
+        "borders": [
+          "ARG",
+          "BRA",
+          "CHL",
+          "PRY",
+          "PER"
+        ],
+        "classification": {
+          "dependency": false,
+          "dependency_type": "",
+          "disputed": false,
+          "iso_status": "official",
+          "sovereign": true,
+          "un_member": true,
+          "un_observer": false
+        },
+        "continents": [
+          "South America"
+        ],
+        "coordinates": {
+          "lat": -17,
+          "lng": -65
+        },
+        "currencies": [
+          {
+            "code": "BOB",
+            "name": "Bolivian boliviano",
+            "symbol": "Bs."
+          }
+        ],
+        "landlocked": true,
+        "languages": [
+          {
+            "bcp47": "ay",
+            "iso639_1": "ay",
+            "iso639_2b": "aym",
+            "iso639_2t": "aym",
+            "iso639_3": "aym",
+            "name": "Aymara",
+            "native_name": "Aymar aru"
+          },
+          {
+            "bcp47": "gn",
+            "iso639_1": "gn",
+            "iso639_2b": "grn",
+            "iso639_2t": "grn",
+            "iso639_3": "grn",
+            "name": "Guarani",
+            "native_name": "Avañe'ẽ"
+          },
+          {
+            "bcp47": "qu",
+            "iso639_1": "qu",
+            "iso639_2b": "que",
+            "iso639_2t": "que",
+            "iso639_3": "que",
+            "name": "Quechua",
+            "native_name": "Runa Simi"
+          },
+          {
+            "bcp47": "es",
+            "iso639_1": "es",
+            "iso639_2b": "spa",
+            "iso639_2t": "spa",
+            "iso639_3": "spa",
+            "name": "Spanish",
+            "native_name": "español"
+          }
+        ],
+        "population": 11365333,
+        "timezones": [
+          "UTC-04:00"
+        ],
+        "_meta": {
+          "lastUpdatedTimestamp": 1783005247
+        }
+      }
+    ],
+    "meta": {
+      "total": 254,
+      "count": 2,
+      "limit": 100,
+      "offset": 100,
+      "more": false,
+      "request_id": "test",
+      "duration": 1
+    }
+  }
+}

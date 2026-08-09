@@ -1,0 +1,282 @@
+{
+  "data": {
+    "objects": [
+      {
+        "names": {
+          "alternates": [
+            "Apsny"
+          ],
+          "common": "Abkhazia",
+          "official": "Republic of Abkhazia"
+        },
+        "codes": {
+          "alpha_2": "",
+          "alpha_3": ""
+        },
+        "capitals": [
+          {
+            "attributes": {
+              "administrative": false,
+              "constitutional": false,
+              "executive": false,
+              "judicial": false,
+              "legislative": false,
+              "primary": true
+            },
+            "coordinates": {
+              "lat": 43.0033,
+              "lng": 41.0153
+            },
+            "name": "Sukhumi"
+          }
+        ],
+        "flag": {
+          "emoji": "",
+          "url_png": ""
+        },
+        "region": "Asia",
+        "subregion": "Western Asia",
+        "area": {
+          "kilometers": 8665
+        },
+        "borders": [
+          "GEO",
+          "RUS"
+        ],
+        "classification": {
+          "dependency": false,
+          "dependency_type": "",
+          "disputed": true,
+          "iso_status": "unassigned",
+          "sovereign": true,
+          "un_member": false,
+          "un_observer": false
+        },
+        "continents": [
+          "Asia"
+        ],
+        "coordinates": {
+          "lat": 43,
+          "lng": 41
+        },
+        "currencies": [
+          {
+            "code": "RUB",
+            "name": "Russian ruble",
+            "symbol": "₽"
+          }
+        ],
+        "landlocked": false,
+        "languages": [
+          {
+            "bcp47": "ab",
+            "iso639_1": "ab",
+            "iso639_2b": "abk",
+            "iso639_2t": "abk",
+            "iso639_3": "abk",
+            "name": "Abkhaz",
+            "native_name": "Аҧсуа бызшәа"
+          },
+          {
+            "bcp47": "ru",
+            "iso639_1": "ru",
+            "iso639_2b": "rus",
+            "iso639_2t": "rus",
+            "iso639_3": "rus",
+            "name": "Russian",
+            "native_name": "русский"
+          }
+        ],
+        "population": 244236,
+        "timezones": [
+          "UTC+03:00"
+        ],
+        "_meta": {
+          "lastUpdatedTimestamp": 1784526831
+        }
+      },
+      {
+        "names": {
+          "alternates": [],
+          "common": "Germany",
+          "official": "Federal Republic of Germany"
+        },
+        "codes": {
+          "alpha_2": "DE",
+          "alpha_3": "DEU"
+        },
+        "capitals": [
+          {
+            "attributes": {
+              "administrative": false,
+              "constitutional": false,
+              "executive": false,
+              "judicial": false,
+              "legislative": false,
+              "primary": true
+            },
+            "coordinates": {
+              "lat": 52.52,
+              "lng": 13.4
+            },
+            "name": "Berlin"
+          }
+        ],
+        "flag": {
+          "emoji": "🇩🇪",
+          "url_png": "https://flags.restcountries.com/v5/w640/de.png"
+        },
+        "region": "Europe",
+        "subregion": "Western Europe",
+        "area": {
+          "kilometers": 357114
+        },
+        "borders": [
+          "AUT",
+          "BEL",
+          "CZE",
+          "DNK",
+          "FRA",
+          "LUX",
+          "NLD",
+          "POL",
+          "CHE"
+        ],
+        "classification": {
+          "dependency": false,
+          "dependency_type": "",
+          "disputed": false,
+          "iso_status": "official",
+          "sovereign": true,
+          "un_member": true,
+          "un_observer": false
+        },
+        "continents": [
+          "Europe"
+        ],
+        "coordinates": {
+          "lat": 51,
+          "lng": 9
+        },
+        "currencies": [
+          {
+            "code": "EUR",
+            "name": "Euro",
+            "symbol": "€"
+          }
+        ],
+        "landlocked": false,
+        "languages": [
+          {
+            "bcp47": "de",
+            "iso639_1": "de",
+            "iso639_2b": "ger",
+            "iso639_2t": "deu",
+            "iso639_3": "deu",
+            "name": "German",
+            "native_name": "Deutsch"
+          }
+        ],
+        "population": 83467117,
+        "timezones": [
+          "UTC+01:00"
+        ],
+        "_meta": {
+          "lastUpdatedTimestamp": 1784515534
+        }
+      },
+      {
+        "names": {
+          "alternates": [
+            "Nippon",
+            "Nihon"
+          ],
+          "common": "Japan",
+          "official": "Japan"
+        },
+        "codes": {
+          "alpha_2": "JP",
+          "alpha_3": "JPN"
+        },
+        "capitals": [
+          {
+            "attributes": {
+              "administrative": false,
+              "constitutional": false,
+              "executive": false,
+              "judicial": false,
+              "legislative": false,
+              "primary": true
+            },
+            "coordinates": {
+              "lat": 35.68,
+              "lng": 139.75
+            },
+            "name": "Tokyo"
+          }
+        ],
+        "flag": {
+          "emoji": "🇯🇵",
+          "url_png": "https://flags.restcountries.com/v5/w640/jp.png"
+        },
+        "region": "Asia",
+        "subregion": "Eastern Asia",
+        "area": {
+          "kilometers": 377930
+        },
+        "borders": [],
+        "classification": {
+          "dependency": false,
+          "dependency_type": "",
+          "disputed": false,
+          "iso_status": "official",
+          "sovereign": true,
+          "un_member": true,
+          "un_observer": false
+        },
+        "continents": [
+          "Asia"
+        ],
+        "coordinates": {
+          "lat": 36,
+          "lng": 138
+        },
+        "currencies": [
+          {
+            "code": "JPY",
+            "name": "Japanese yen",
+            "symbol": "¥"
+          }
+        ],
+        "landlocked": false,
+        "languages": [
+          {
+            "bcp47": "ja",
+            "iso639_1": "ja",
+            "iso639_2b": "jpn",
+            "iso639_2t": "jpn",
+            "iso639_3": "jpn",
+            "name": "Japanese",
+            "native_name": "日本語"
+          }
+        ],
+        "population": 122930000,
+        "timezones": [
+          "UTC+09:00"
+        ],
+        "_meta": {
+          "lastUpdatedTimestamp": 1785811225
+        }
+      }
+    ],
+    "meta": {
+      "total": 254,
+      "count": 3,
+      "limit": 100,
+      "offset": 0,
+      "more": true,
+      "request_id": "test",
+      "duration": 1
+    }
+  }
+}
