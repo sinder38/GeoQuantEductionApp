@@ -5,6 +5,11 @@ reveals it clue by clue — starting with its live current weather — and the p
 it in as few clues and guesses as possible. A practice mode offers unlimited rounds against the
 same clue engine, and progress (accuracy, streaks, and an explored world map) is tracked locally.
 
+# Preview
+
+![guessed](assets/guessed.png)
+![profile](assets/profile.png)
+![settings](assets/settings.png)
 ## Core features
 
 | Feature | Where it lives |
