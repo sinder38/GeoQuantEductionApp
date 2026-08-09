@@ -71,7 +71,7 @@ interface GuessDao {
         ORDER BY epoch_day DESC
         """,
     )
-    suspend fun playedDays(utcOffsetMillis: Long): List<PlayedDay>
+    fun observePlayedDays(utcOffsetMillis: Long): Flow<List<PlayedDay>>
 
     @Query("SELECT COUNT(DISTINCT target_alpha2) FROM guesses WHERE correct = 1")
     fun observeMasteredCount(): Flow<Int>

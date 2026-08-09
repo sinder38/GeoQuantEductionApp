@@ -7,9 +7,11 @@ import com.example.geolearn.data.local.dao.GuessDao
 import com.example.geolearn.data.local.projection.ExploredCountry
 import com.example.geolearn.data.local.projection.OverallStats
 import com.example.geolearn.data.local.projection.RegionAccuracy
+import com.example.geolearn.domain.model.Streaks
 import com.example.geolearn.domain.repository.StatsRepository
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -32,15 +34,15 @@ class StatsRepositoryImpl @Inject constructor(
 
     override fun observeMasteredCount(): Flow<Int> = guessDao.observeMasteredCount()
 
-    override suspend fun currentStreak(): Int = withContext(ioDispatcher) {
-        val playedDays = guessDao.playedDays(timeProvider.utcOffsetMillis())
-            .map { it.epochDay }
-        currentStreakOf(playedDays, timeProvider.todayEpochDay())
-    }
-
-    override suspend fun longestStreak(): Int = withContext(ioDispatcher) {
-        longestStreakOf(guessDao.playedDays(timeProvider.utcOffsetMillis()).map { it.epochDay })
-    }
+    /** The UTC offset is read once per subscription, not per emission */
+    override fun observeStreaks(): Flow<Streaks> =
+        guessDao.observePlayedDays(timeProvider.utcOffsetMillis()).map { played ->
+            val days = played.map { it.epochDay }
+            Streaks(
+                current = currentStreakOf(days, timeProvider.todayEpochDay()),
+                longest = longestStreakOf(days),
+            )
+        }
 
     override suspend fun resetProgress() = withContext(ioDispatcher) {
         guessDao.deleteAll()

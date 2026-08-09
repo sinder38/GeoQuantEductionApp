@@ -37,6 +37,8 @@
     <string name="statistics_accuracy">Accuracy</string>
     <string name="statistics_countries_mastered">Countries mastered</string>
     <string name="statistics_best_score">Best score</string>
+    <string name="statistics_current_streak">Current streak</string>
+    <string name="statistics_longest_streak">Best streak</string>
     <string name="statistics_by_region">Accuracy by region</string>
     <string name="statistics_empty">Play a round and your progress will show up here.</string>
     <string name="statistics_region_rounds">%1$d rounds</string>

@@ -2,7 +2,9 @@ package com.example.geolearn.ui.statistics
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -31,6 +33,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.geolearn.R
 import com.example.geolearn.data.local.projection.OverallStats
 import com.example.geolearn.data.local.projection.RegionAccuracy
+import com.example.geolearn.domain.model.Streaks
 import com.example.geolearn.ui.components.EmptyState
 import com.example.geolearn.ui.theme.GeoLearnTheme
 import kotlin.math.roundToInt
@@ -67,15 +70,10 @@ fun StatisticsScreenContent(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding),
-            contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp),
+            contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            item {
-                HeadlineStats(
-                    overall = uiState.overall,
-                    masteredCount = uiState.masteredCount,
-                )
-            }
+            item { HeadlineStats(uiState) }
 
             if (uiState.byRegion.isNotEmpty()) {
                 item {
@@ -95,37 +93,32 @@ fun StatisticsScreenContent(
 
 @Composable
 private fun HeadlineStats(
-    overall: OverallStats,
-    masteredCount: Int,
+    uiState: StatisticsUiState,
     modifier: Modifier = Modifier,
 ) {
+    val tiles = listOf(
+        stringResource(R.string.statistics_rounds_played) to uiState.overall.total.toString(),
+        stringResource(R.string.statistics_accuracy) to
+            "${(uiState.overall.accuracy * 100).roundToInt()}%",
+        stringResource(R.string.statistics_countries_mastered) to
+            uiState.masteredCount.toString(),
+        stringResource(R.string.statistics_best_score) to uiState.overall.bestScore.toString(),
+        stringResource(R.string.statistics_current_streak) to uiState.streaks.current.toString(),
+        stringResource(R.string.statistics_longest_streak) to uiState.streaks.longest.toString(),
+    )
+
     Column(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            StatTile(
-                label = stringResource(R.string.statistics_rounds_played),
-                value = overall.total.toString(),
-                modifier = Modifier.weight(1f),
-            )
-            StatTile(
-                label = stringResource(R.string.statistics_accuracy),
-                value = "${(overall.accuracy * 100).roundToInt()}%",
-                modifier = Modifier.weight(1f),
-            )
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            StatTile(
-                label = stringResource(R.string.statistics_countries_mastered),
-                value = masteredCount.toString(),
-                modifier = Modifier.weight(1f),
-            )
-            StatTile(
-                label = stringResource(R.string.statistics_best_score),
-                value = overall.bestScore.toString(),
-                modifier = Modifier.weight(1f),
-            )
+        tiles.chunked(2).forEach { pair ->
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                pair.forEach { (label, value) ->
+                    StatTile(label = label, value = value, modifier = Modifier.weight(1f))
+                }
+                // Keeps a lone tile half width instead of stretching it across the row
+                if (pair.size == 1) Spacer(Modifier.weight(1f))
+            }
         }
     }
 }
@@ -208,6 +201,7 @@ private fun StatisticsPreview() {
                     RegionAccuracy("Asia", total = 6, correct = 4),
                 ),
                 masteredCount = 15,
+                streaks = Streaks(current = 4, longest = 11),
                 isLoading = false,
             ),
         )
