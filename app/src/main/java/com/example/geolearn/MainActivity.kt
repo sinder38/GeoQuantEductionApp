@@ -15,6 +15,7 @@ import com.example.geolearn.ui.GeoLearnApp
 import com.example.geolearn.ui.theme.GeoLearnTheme
 import dagger.hilt.android.AndroidEntryPoint
 
+/** The only Activity; everything past this is Compose navigation */
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 

@@ -18,6 +18,7 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 
+/** Binds each domain repository interface to its data-layer implementation */
 @Module
 @InstallIn(SingletonComponent::class)
 abstract class RepositoryModule {

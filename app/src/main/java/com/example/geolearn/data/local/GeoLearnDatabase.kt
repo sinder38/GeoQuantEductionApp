@@ -10,6 +10,7 @@ import com.example.geolearn.data.local.entity.CountryEntity
 import com.example.geolearn.data.local.entity.DailyChallengeEntity
 import com.example.geolearn.data.local.entity.GuessEntity
 
+/** Bump the version and add a migration when the schema changes; exported to app/schemas */
 @Database(
     entities = [
         CountryEntity::class,

@@ -26,6 +26,7 @@ interface CountryDao {
     @Query("SELECT COUNT(*) FROM countries")
     suspend fun count(): Int
 
+    /** Countries with enough data for a full round of clues; excludes territories when asked */
     @Query(
         """
         SELECT * FROM countries
@@ -38,6 +39,7 @@ interface CountryDao {
     )
     suspend fun playableCountries(unMembersOnly: Boolean): List<CountryEntity>
 
+    /** Prefix matches outrank matches in the middle of a name */
     @Query(
         """
         SELECT * FROM countries

@@ -8,6 +8,7 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import javax.inject.Singleton
 
+/** Qualified dispatchers, so repositories don't hardcode Dispatchers.IO and tests can swap it */
 @Module
 @InstallIn(SingletonComponent::class)
 object DispatcherModule {

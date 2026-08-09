@@ -14,6 +14,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import com.example.geolearn.domain.model.ThemeMode
 
+// Static fallback palettes for API < 31 or when the player turns dynamic colour off.
+
 private val LightColors = lightColorScheme(
     primary = OceanBlue40,
     onPrimary = Color.White,
@@ -66,6 +68,7 @@ private val DarkColors = darkColorScheme(
     outline = OutlineDark60,
 )
 
+/** Semantic colours the explored map needs that Material's scheme has no slot for */
 data class GeoLearnColors(
     val mastered: Color,
     val seen: Color,
@@ -75,6 +78,7 @@ val LocalGeoLearnColors = staticCompositionLocalOf {
     GeoLearnColors(mastered = MasteredGreen, seen = SeenAmber)
 }
 
+/** App-wide Material theme; wraps every screen from MainActivity down */
 @Composable
 fun GeoLearnTheme(
     themeMode: ThemeMode = ThemeMode.SYSTEM,

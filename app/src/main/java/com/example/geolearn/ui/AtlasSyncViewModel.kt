@@ -19,6 +19,7 @@ sealed interface AtlasState {
     data class Failed(val error: AppError) : AtlasState
 }
 
+/** Keeps the local country cache fresh; every screen that needs the atlas watches this */
 @HiltViewModel
 class AtlasSyncViewModel @Inject constructor(
     private val countryRepository: CountryRepository,
@@ -31,6 +32,7 @@ class AtlasSyncViewModel @Inject constructor(
         sync()
     }
 
+    /** force=true bypasses the cache TTL, used by the manual refresh button in Settings */
     fun sync(force: Boolean = false) {
         if (_state.value is AtlasState.Syncing) return
 

@@ -18,6 +18,7 @@ import dagger.hilt.components.SingletonComponent
 import kotlinx.coroutines.CoroutineScope
 import javax.inject.Singleton
 
+/** Provides the Room database, its DAOs, and the DataStore preferences file */
 @Module
 @InstallIn(SingletonComponent::class)
 object DatabaseModule {

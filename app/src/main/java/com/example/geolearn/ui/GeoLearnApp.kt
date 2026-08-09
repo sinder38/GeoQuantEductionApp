@@ -25,6 +25,7 @@ import com.example.geolearn.ui.navigation.TopLevelDestination
 import com.example.geolearn.ui.settings.SettingsScreen
 import com.example.geolearn.ui.statistics.StatisticsScreen
 
+/** Root composable: bottom/rail navigation plus the four top-level screens */
 @Composable
 fun GeoLearnApp(
     modifier: Modifier = Modifier,
