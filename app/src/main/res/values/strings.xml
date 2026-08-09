@@ -24,12 +24,74 @@
     <!-- Game -->
     <string name="game_title">Mystery country</string>
     <string name="game_preparing_atlas">Downloading the atlas…</string>
-    <string name="game_atlas_ready">%1$d countries ready to explore</string>
+    <string name="game_dealing_clues">Reading the weather…</string>
     <string name="game_daily_heading">Today\'s mystery country</string>
-    <string name="game_daily_subtitle">Live weather and world data narrow it down. Fewer clues
-        means a higher score.</string>
-    <string name="game_action_play_daily">Play today\'s challenge</string>
+    <string name="game_practice_heading">Practice round</string>
+    <string name="game_action_play_daily">Today\'s challenge</string>
     <string name="game_action_practice">Practice round</string>
+    <string name="game_action_play_another">Play another</string>
+
+    <!-- Game: round header -->
+    <string name="game_worth_now">Worth %1$d pts</string>
+    <string name="game_clue_progress">Clue %1$d of %2$d</string>
+
+    <!-- Game: clues -->
+    <string name="game_clue_weather_title">Live weather in the capital</string>
+    <string name="game_clue_weather_headline">%1$s, %2$s</string>
+    <string name="game_clue_weather_detail">Feels like %1$s · wind %2$s · humidity %3$d%%</string>
+    <string name="game_clue_weather_local_time">It is %1$s there right now (%2$s)</string>
+    <string name="game_clue_weather_unavailable">The weather station for this capital could not
+        be reached, so this clue is on the house.</string>
+    <string name="game_clue_geography_title">Where in the world</string>
+    <string name="game_clue_geography_body">%1$s, in %2$s</string>
+    <string name="game_hemisphere_northern">Northern hemisphere</string>
+    <string name="game_hemisphere_southern">Southern hemisphere</string>
+    <string name="game_clue_size_title">How big</string>
+    <string name="game_clue_size_body">About %1$s people, across %2$s km²</string>
+    <string name="game_clue_size_body_imperial">About %1$s people, across %2$s sq mi</string>
+    <string name="game_clue_size_population_only">About %1$s people</string>
+    <string name="game_clue_culture_title">Money and language</string>
+    <string name="game_clue_culture_currency">Paid for in %1$s</string>
+    <string name="game_clue_culture_languages">Spoken: %1$s</string>
+    <string name="game_clue_culture_unknown">Nothing on record about its currency or
+        languages.</string>
+    <string name="game_clue_neighbours_title">Neighbours</string>
+    <string name="game_clue_neighbours_body">Shares a land border with %1$s</string>
+    <string name="game_clue_neighbours_none">No land borders at all</string>
+    <string name="game_clue_neighbours_landlocked">Landlocked — no coastline</string>
+    <string name="game_clue_neighbours_coastal">It has a coastline</string>
+    <string name="game_clue_capital_title">The capital</string>
+    <string name="game_clue_capital_unknown">No capital on record.</string>
+    <string name="game_clue_flag_title">The flag</string>
+
+    <!-- Game: guessing -->
+    <string name="game_guess_label">Name the country</string>
+    <string name="game_guess_placeholder">Start typing…</string>
+    <string name="game_action_guess">Guess</string>
+    <string name="game_action_reveal_clue">Another clue (−%1$d)</string>
+    <string name="game_action_give_up">Give up</string>
+    <string name="game_no_more_clues">Every clue is on the table.</string>
+    <string name="game_notice_no_match">No country by that name. Pick one from the list.</string>
+    <string name="game_notice_already_guessed">You have already ruled that one out.</string>
+    <string name="game_ruled_out">Ruled out</string>
+    <string name="game_cd_clear_query">Clear</string>
+
+    <!-- Game: result -->
+    <string name="game_result_solved">Correct!</string>
+    <string name="game_result_out_of_guesses">Out of guesses.</string>
+    <string name="game_result_gave_up">The answer was…</string>
+    <string name="game_result_score">%1$d points</string>
+    <string name="game_result_daily_done">That is today\'s challenge done. A new mystery country
+        arrives tomorrow.</string>
+
+    <plurals name="game_guesses_left">
+        <item quantity="one">%1$d guess left</item>
+        <item quantity="other">%1$d guesses left</item>
+    </plurals>
+    <plurals name="game_clues_used">
+        <item quantity="one">Solved on %1$d clue</item>
+        <item quantity="other">Solved on %1$d clues</item>
+    </plurals>
 
     <!-- Statistics -->
     <string name="statistics_title">Statistics</string>
@@ -98,6 +160,12 @@
     <string name="settings_countries_cached">%1$d countries cached</string>
     <string name="settings_data_sources">Country data from REST Countries. Weather from
         Open-Meteo.</string>
+
+    <!-- Units -->
+    <string name="unit_celsius">%1$d°C</string>
+    <string name="unit_fahrenheit">%1$d°F</string>
+    <string name="unit_kmh">%1$d km/h</string>
+    <string name="unit_mph">%1$d mph</string>
 
     <!-- Content descriptions -->
     <string name="cd_flag_of">Flag of %1$s</string>
