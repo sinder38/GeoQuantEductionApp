@@ -154,8 +154,8 @@ class GameScreenTest {
         composeRule.onNodeWithText("21°C, Clear sky").assertIsDisplayed()
         composeRule.onNodeWithText("Feels like 20°C · wind 9 km/h · humidity 62%")
             .assertIsDisplayed()
-        composeRule.onNodeWithText("It is 15:00 there right now (Europe/Lisbon)")
-            .assertIsDisplayed()
+        composeRule.onNodeWithText("It is 15:00 there right now").assertIsDisplayed()
+        composeRule.onNodeWithText("Lisbon").assertDoesNotExist()
     }
 
     @Test

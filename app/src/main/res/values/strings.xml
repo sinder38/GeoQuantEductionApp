@@ -39,7 +39,7 @@
     <string name="game_clue_weather_title">Live weather in the capital</string>
     <string name="game_clue_weather_headline">%1$s, %2$s</string>
     <string name="game_clue_weather_detail">Feels like %1$s · wind %2$s · humidity %3$d%%</string>
-    <string name="game_clue_weather_local_time">It is %1$s there right now (%2$s)</string>
+    <string name="game_clue_weather_local_time">It is %1$s there right now</string>
     <string name="game_clue_weather_unavailable">The weather station for this capital could not
         be reached, so this clue is on the house.</string>
     <string name="game_clue_geography_title">Where in the world</string>

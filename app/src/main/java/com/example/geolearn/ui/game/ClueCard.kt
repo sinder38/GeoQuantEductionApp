@@ -199,9 +199,7 @@ private fun WeatherBody(weather: CurrentWeather?, units: MeasurementSystem) {
         ),
     )
     weather.observedAtLocal.timeOfDay()?.let { time ->
-        ClueDetail(
-            stringResource(R.string.game_clue_weather_local_time, time, weather.timezone),
-        )
+        ClueDetail(stringResource(R.string.game_clue_weather_local_time, time))
     }
 }
 
