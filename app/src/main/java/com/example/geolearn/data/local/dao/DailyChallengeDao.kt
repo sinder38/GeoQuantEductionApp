@@ -12,9 +12,6 @@ import kotlinx.coroutines.flow.Flow
 interface DailyChallengeDao {
 
     @Query("SELECT * FROM daily_challenges WHERE epoch_day = :epochDay")
-    fun observeForDay(epochDay: Long): Flow<DailyChallengeEntity?>
-
-    @Query("SELECT * FROM daily_challenges WHERE epoch_day = :epochDay")
     suspend fun findForDay(epochDay: Long): DailyChallengeEntity?
 
     /** IGNORE not REPLACE: once a day's country is drawn it must stay drawn */
@@ -30,9 +27,6 @@ interface DailyChallengeDao {
     /** Targets of the most recent days. fresh pick stops repeating itself */
     @Query("SELECT target_alpha2 FROM daily_challenges ORDER BY epoch_day DESC LIMIT :limit")
     suspend fun recentTargets(limit: Int): List<String>
-
-    @Query("SELECT COUNT(*) FROM daily_challenges WHERE solved = 1")
-    fun observeSolvedCount(): Flow<Int>
 
     @Query("DELETE FROM daily_challenges")
     suspend fun deleteAll()

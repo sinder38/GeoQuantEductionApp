@@ -100,130 +100,10 @@ fun SettingsScreenContent(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            SettingsSection(title = stringResource(R.string.settings_section_gameplay)) {
-                SettingLabel(
-                    title = stringResource(R.string.settings_difficulty),
-                    description = stringResource(R.string.settings_difficulty_description),
-                )
-                ChoiceRow(
-                    options = Difficulty.entries,
-                    selected = uiState.preferences.difficulty,
-                    onSelect = actions.onDifficultyChange,
-                ) { stringResource(it.labelRes) }
-
-                SettingLabel(
-                    title = stringResource(R.string.settings_units),
-                    description = stringResource(R.string.settings_units_description),
-                )
-                ChoiceRow(
-                    options = MeasurementSystem.entries,
-                    selected = uiState.preferences.measurementSystem,
-                    onSelect = actions.onMeasurementChange,
-                ) { stringResource(it.labelRes) }
-            }
-
-            SettingsSection(title = stringResource(R.string.settings_section_appearance)) {
-                SettingLabel(title = stringResource(R.string.settings_theme))
-                ChoiceRow(
-                    options = ThemeMode.entries,
-                    selected = uiState.preferences.themeMode,
-                    onSelect = actions.onThemeChange,
-                ) { stringResource(it.labelRes) }
-
-                // Wallpaper colours are a platform feature that only exists from Android 12
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        SettingLabel(
-                            title = stringResource(R.string.settings_dynamic_color),
-                            description = stringResource(
-                                R.string.settings_dynamic_color_description,
-                            ),
-                            modifier = Modifier.weight(1f),
-                        )
-                        Switch(
-                            checked = uiState.preferences.dynamicColor,
-                            onCheckedChange = actions.onDynamicColorChange,
-                        )
-                    }
-                }
-            }
-
-            SettingsSection(title = stringResource(R.string.settings_section_data)) {
-                Button(
-                    onClick = actions.onRefreshCountries,
-                    enabled = uiState.syncStatus !is SyncStatus.Running,
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    if (uiState.syncStatus is SyncStatus.Running) {
-                        CircularProgressIndicator(
-                            strokeWidth = 2.dp,
-                            modifier = Modifier.size(16.dp),
-                            color = MaterialTheme.colorScheme.onPrimary,
-                        )
-                    }
-                    Text(
-                        text = stringResource(R.string.settings_sync_now),
-                        modifier = Modifier.padding(start = 8.dp),
-                    )
-                }
-
-                Text(
-                    text = syncSubtitle(uiState),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = if (uiState.syncStatus is SyncStatus.Failed) {
-                        MaterialTheme.colorScheme.error
-                    } else {
-                        MaterialTheme.colorScheme.onSurfaceVariant
-                    },
-                )
-
-                HorizontalDivider()
-
-                // No title above this one: the button already names the action
-                Text(
-                    text = stringResource(R.string.settings_reset_description),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                OutlinedButton(
-                    onClick = { confirmingReset = true },
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Text(
-                        text = stringResource(R.string.settings_reset),
-                        color = MaterialTheme.colorScheme.error,
-                    )
-                }
-                if (uiState.progressWasReset) {
-                    Text(
-                        text = stringResource(R.string.settings_reset_done),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
-
-            SettingsSection(title = stringResource(R.string.settings_section_about)) {
-                Text(
-                    text = stringResource(R.string.settings_version, BuildConfig.VERSION_NAME),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-                Text(
-                    text = stringResource(
-                        R.string.settings_countries_cached,
-                        uiState.countryCount,
-                    ),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-                Text(
-                    text = stringResource(R.string.settings_data_sources),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+            GameplaySection(uiState, actions)
+            AppearanceSection(uiState, actions)
+            DataSection(uiState, actions, onRequestReset = { confirmingReset = true })
+            AboutSection(uiState)
         }
     }
 
@@ -234,6 +114,138 @@ fun SettingsScreenContent(
                 actions.onResetProgress()
             },
             onDismiss = { confirmingReset = false },
+        )
+    }
+}
+
+@Composable
+private fun GameplaySection(uiState: SettingsUiState, actions: SettingsActions) {
+    SettingsSection(title = stringResource(R.string.settings_section_gameplay)) {
+        SettingLabel(
+            title = stringResource(R.string.settings_difficulty),
+            description = stringResource(R.string.settings_difficulty_description),
+        )
+        ChoiceRow(
+            options = Difficulty.entries,
+            selected = uiState.preferences.difficulty,
+            onSelect = actions.onDifficultyChange,
+        ) { stringResource(it.labelRes) }
+
+        SettingLabel(
+            title = stringResource(R.string.settings_units),
+            description = stringResource(R.string.settings_units_description),
+        )
+        ChoiceRow(
+            options = MeasurementSystem.entries,
+            selected = uiState.preferences.measurementSystem,
+            onSelect = actions.onMeasurementChange,
+        ) { stringResource(it.labelRes) }
+    }
+}
+
+@Composable
+private fun AppearanceSection(uiState: SettingsUiState, actions: SettingsActions) {
+    SettingsSection(title = stringResource(R.string.settings_section_appearance)) {
+        SettingLabel(title = stringResource(R.string.settings_theme))
+        ChoiceRow(
+            options = ThemeMode.entries,
+            selected = uiState.preferences.themeMode,
+            onSelect = actions.onThemeChange,
+        ) { stringResource(it.labelRes) }
+
+        // Wallpaper colours are a platform feature that only exists from Android 12
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                SettingLabel(
+                    title = stringResource(R.string.settings_dynamic_color),
+                    description = stringResource(R.string.settings_dynamic_color_description),
+                    modifier = Modifier.weight(1f),
+                )
+                Switch(
+                    checked = uiState.preferences.dynamicColor,
+                    onCheckedChange = actions.onDynamicColorChange,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun DataSection(uiState: SettingsUiState, actions: SettingsActions, onRequestReset: () -> Unit) {
+    SettingsSection(title = stringResource(R.string.settings_section_data)) {
+        Button(
+            onClick = actions.onRefreshCountries,
+            enabled = uiState.syncStatus !is SyncStatus.Running,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            if (uiState.syncStatus is SyncStatus.Running) {
+                CircularProgressIndicator(
+                    strokeWidth = 2.dp,
+                    modifier = Modifier.size(16.dp),
+                    color = MaterialTheme.colorScheme.onPrimary,
+                )
+            }
+            Text(
+                text = stringResource(R.string.settings_sync_now),
+                modifier = Modifier.padding(start = 8.dp),
+            )
+        }
+
+        Text(
+            text = syncSubtitle(uiState),
+            style = MaterialTheme.typography.bodySmall,
+            color = if (uiState.syncStatus is SyncStatus.Failed) {
+                MaterialTheme.colorScheme.error
+            } else {
+                MaterialTheme.colorScheme.onSurfaceVariant
+            },
+        )
+
+        HorizontalDivider()
+
+        // No title above this one: the button already names the action
+        Text(
+            text = stringResource(R.string.settings_reset_description),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        OutlinedButton(
+            onClick = onRequestReset,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(
+                text = stringResource(R.string.settings_reset),
+                color = MaterialTheme.colorScheme.error,
+            )
+        }
+        if (uiState.progressWasReset) {
+            Text(
+                text = stringResource(R.string.settings_reset_done),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+@Composable
+private fun AboutSection(uiState: SettingsUiState) {
+    SettingsSection(title = stringResource(R.string.settings_section_about)) {
+        Text(
+            text = stringResource(R.string.settings_version, BuildConfig.VERSION_NAME),
+            style = MaterialTheme.typography.bodyMedium,
+        )
+        Text(
+            text = stringResource(R.string.settings_countries_cached, uiState.countryCount),
+            style = MaterialTheme.typography.bodyMedium,
+        )
+        Text(
+            text = stringResource(R.string.settings_data_sources),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
 }

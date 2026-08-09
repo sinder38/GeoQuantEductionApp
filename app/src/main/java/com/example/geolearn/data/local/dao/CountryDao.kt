@@ -17,9 +17,6 @@ interface CountryDao {
     @Query("SELECT * FROM countries WHERE alpha2 = :alpha2")
     suspend fun findByAlpha2(alpha2: String): CountryEntity?
 
-    @Query("SELECT * FROM countries WHERE alpha3 = :alpha3")
-    suspend fun findByAlpha3(alpha3: String): CountryEntity?
-
     @Query("SELECT * FROM countries WHERE alpha3 IN (:alpha3Codes)")
     suspend fun findAllByAlpha3(alpha3Codes: List<String>): List<CountryEntity>
 
